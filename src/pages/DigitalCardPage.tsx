@@ -9,7 +9,7 @@ import {
   Maximize2,
   X,
   Check,
-  Sparkles,
+  MessageSquare,
   ExternalLink,
   ShieldCheck,
   Calendar,
@@ -123,7 +123,7 @@ export const DigitalCardPage: React.FC<DigitalCardPageProps> = ({ onNavigate, on
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
             <span>Official Digital Business Card</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -328,7 +328,7 @@ export const DigitalCardPage: React.FC<DigitalCardPageProps> = ({ onNavigate, on
               rel="noreferrer"
               className="p-3 rounded-xl bg-[#0C121E] hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-800/60 text-center flex flex-col items-center justify-center gap-1 text-slate-200 transition-colors"
             >
-              <span className="w-4 h-4 text-emerald-400 font-bold flex items-center justify-center">💬</span>
+              <MessageSquare className="w-4 h-4 text-emerald-400" />
               <span className="text-[11px] font-semibold">WhatsApp</span>
             </a>
 

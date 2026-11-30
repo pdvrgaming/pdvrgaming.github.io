@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Clock, ShieldCheck, ArrowUpRight, QrCode } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ArrowUpRight, QrCode } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import pdvrLogo from '@/src/assets/images/pdvr_logo.png';
 
@@ -225,13 +225,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
               className="hover:text-slate-300 transition-colors"
             >
               Pricing Transparency
-            </button>
-            <button
-              onClick={() => onNavigate('c-panel')}
-              className="hover:text-slate-300 transition-colors flex items-center gap-1 text-slate-400"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-              <span>C-Panel</span>
             </button>
           </div>
         </div>

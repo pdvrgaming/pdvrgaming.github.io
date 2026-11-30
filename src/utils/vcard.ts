@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { SiteSettings } from '../types';
+import { PDVR_LOGO_BASE64 } from './logoBase64';
 
 export interface VCardOptions {
   name?: string;
@@ -10,10 +11,14 @@ export interface VCardOptions {
   website?: string;
   location?: string;
   note?: string;
+  includePhotoBase64?: boolean;
 }
+
+const LOGO_PUBLIC_URL = 'https://pdvrgaming.github.io/pdvr_logo.png';
 
 /**
  * Builds standard vCard 3.0 string compatible with iOS and Android camera scanners and contacts apps.
+ * Automatically attaches the official PDVR logo photo for contacts.
  */
 export function buildVCardString(settings: SiteSettings, custom?: Partial<VCardOptions>): string {
   const firm = custom?.firmName || settings.businessName || 'PDVR Gaming';
@@ -32,7 +37,7 @@ export function buildVCardString(settings: SiteSettings, custom?: Partial<VCardO
   const isOwnerFirmSame = owner.trim().toLowerCase() === firm.trim().toLowerCase();
   const displayName = isOwnerFirmSame ? firm : `${owner} (${firm})`;
 
-  return [
+  const vcardLines = [
     'BEGIN:VCARD',
     'VERSION:3.0',
     `FN:${displayName}`,
@@ -43,16 +48,30 @@ export function buildVCardString(settings: SiteSettings, custom?: Partial<VCardO
     `EMAIL;TYPE=WORK,INTERNET:${email}`,
     `URL:${website}`,
     `ADR;TYPE=WORK:;;Vijayawada;Andhra Pradesh;;India`,
-    `NOTE:${note}`,
-    'END:VCARD'
-  ].join('\r\n');
+    `NOTE:${note}`
+  ];
+
+  // Embed inline photo if requested (ideal for downloaded .vcf file)
+  if (custom?.includePhotoBase64 && PDVR_LOGO_BASE64) {
+    vcardLines.push(`PHOTO;ENCODING=b;TYPE=PNG:${PDVR_LOGO_BASE64}`);
+    vcardLines.push(`LOGO;ENCODING=b;TYPE=PNG:${PDVR_LOGO_BASE64}`);
+  }
+
+  // Include direct HTTPS logo URI (recognized by modern iOS, Android, and web address books)
+  vcardLines.push(`PHOTO;VALUE=URI:${LOGO_PUBLIC_URL}`);
+  vcardLines.push(`LOGO;VALUE=URI:${LOGO_PUBLIC_URL}`);
+
+  vcardLines.push('END:VCARD');
+
+  return vcardLines.join('\r\n');
 }
 
 /**
- * Triggers a native .vcf file download in the browser so mobile users can add the contact in 1 tap.
+ * Triggers a native .vcf file download in the browser so mobile users can add the contact in 1 tap
+ * with the PDVR Gaming logo automatically attached.
  */
 export function downloadVCardFile(settings: SiteSettings, custom?: Partial<VCardOptions>): void {
-  const vcardText = buildVCardString(settings, custom);
+  const vcardText = buildVCardString(settings, { ...custom, includePhotoBase64: true });
   const blob = new Blob([vcardText], { type: 'text/vcard;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   

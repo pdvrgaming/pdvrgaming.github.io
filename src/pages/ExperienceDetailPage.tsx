@@ -6,7 +6,6 @@ import {
   Shield,
   CheckCircle2,
   Calendar,
-  Sparkles,
   ArrowRight,
   Eye,
   Check,

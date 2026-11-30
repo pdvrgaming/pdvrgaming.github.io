@@ -6,7 +6,6 @@ import {
   DollarSign,
   CalendarCheck2,
   Image as ImageIcon,
-  Sparkles,
   Inbox,
   Settings,
   Plus,

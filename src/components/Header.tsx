@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, PhoneCall, ShieldCheck, QrCode } from 'lucide-react';
+import { Menu, X, PhoneCall, QrCode } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import pdvrLogo from '@/src/assets/images/pdvr_logo.png';
 
@@ -98,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate, onOpen
           })}
         </nav>
 
-        {/* Zone 3: Primary Action, Digital Card & Control Panel shortcut */}
+        {/* Zone 3: Primary Action & Digital Card */}
         <div className="hidden md:flex items-center gap-3">
           <button
             onClick={() => onNavigate('card')}
@@ -111,15 +111,6 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate, onOpen
           >
             <QrCode className="w-3.5 h-3.5 text-cyan-400" />
             <span>Digital Card</span>
-          </button>
-
-          <button
-            onClick={() => onNavigate('c-panel')}
-            className="px-3 py-2 text-xs font-medium text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 rounded-md transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
-            title="Open PDVR Content Management Panel"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-            <span>C-Panel</span>
           </button>
 
           <button
@@ -171,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate, onOpen
               );
             })}
             
-            <div className="pt-3 border-t border-slate-800/80 space-y-2">
+            <div className="pt-3 border-t border-slate-800/80">
               <button
                 onClick={() => handleNavClick('card')}
                 className={`w-full text-left text-xs py-3 px-3 rounded-lg flex items-center gap-2.5 border transition-colors ${
@@ -182,14 +173,6 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate, onOpen
               >
                 <QrCode className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>Digital Visiting Card & QR (Scan & Save Contact)</span>
-              </button>
-
-              <button
-                onClick={() => handleNavClick('c-panel')}
-                className="w-full text-left text-xs text-slate-400 hover:text-white py-3 px-3 rounded-lg flex items-center gap-2.5 bg-slate-900/60 border border-slate-800/60"
-              >
-                <ShieldCheck className="w-4 h-4 text-blue-400" />
-                <span>PDVR Control Panel (Operational Admin)</span>
               </button>
             </div>
           </div>

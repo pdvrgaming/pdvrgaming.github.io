@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle, MessageSquare, Phone, Calendar, Users, MapPin, Sparkles } from 'lucide-react';
+import { X, CheckCircle, MessageSquare, Phone, Calendar, Users, MapPin } from 'lucide-react';
 import { useData } from '../context/DataContext';
 
 interface BookingModalProps {
